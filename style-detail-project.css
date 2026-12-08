@@ -214,14 +214,36 @@ a {
   height: clamp(350px, 62vw, 760px);
   overflow: hidden;
   background: #d2d1ca;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.detail-hero__image img {
+.detail-hero__image img.hero-img {
   transition: transform 1.2s cubic-bezier(.2, .7, .2, 1);
 }
 
-.detail-hero__image:hover img {
+.detail-hero__image:hover img.hero-img{
   transform: scale(1.025);
+}
+
+.view-link {
+  position: absolute;
+  z-index: 999;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.view-link:hover {
+  transform: scale(1.1);
+  
+}
+
+.view-img {
+  object-fit: contain;
+  width: 150px;
+  height: 150px;
+  transform: scale(1);
 }
 
 .image-caption,
