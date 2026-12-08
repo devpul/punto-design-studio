@@ -107,6 +107,7 @@ body.vr #dock,body.vr #plan{display:none}
 <div id="dock" class="g"><button data-t="add" class="on">＋ Titik pindah</button><button data-t="move">Geser titik</button><button data-t="del">Hapus titik</button><label><input type="checkbox" id="two" checked=""> Dua arah</label></div>
 <div id="pick"><div id="pk" class="g"><h3>Titik ini menuju ruangan mana?</h3><div id="pl"></div><button id="pcx">Batal</button></div></div>
 <input type="file" id="file" accept="image/*" multiple="" hidden=""><input type="file" id="pfile" accept="image/*" hidden=""><input type="file" id="ofile" accept=".html,.htm,.json" hidden="">
+<audio id="bgm" src="./audio/audio.m4a" loop preload="auto"></audio>
 
 <script type="application/json" id="project">{"v":1,"name":"Virtual-Tour-Saved","scenes":[{"name":"residential-test","hs":[{"y":0.18659330342887873,"p":-0.5661131106834774,"to":1},{"y":4.705468155193739,"p":-0.05,"to":2}],"pos":{"x":0.14,"y":0.22},"data":"img/01-residential-test.jpg"},{"name":"dapur","hs":[{"y":3.328185957018672,"p":-0.05,"to":0},{"y":0.1174941468401572,"p":-0.0008885121326137282,"to":2}],"pos":{"x":0.38,"y":0.22},"data":"img/02-dapur.jpg"},{"name":"gym","hs":[{"y":3.2590868004299502,"p":-0.05,"to":1},{"y":1.5638755016039463,"p":0.029497061717326994,"to":0},{"y":4.917424356838429,"p":-0.05,"to":3}],"pos":{"x":0.62,"y":0.22},"data":"img/03-gym.jpg"},{"name":"bioskop","hs":[{"y":1.7758317032486357,"p":0.15734185638185222,"to":2}],"pos":{"x":0.86,"y":0.22},"data":"img/04-bioskop.jpg"}],"plan":null}</script>
 <script>
@@ -115,6 +116,28 @@ body.vr #dock,body.vr #plan{display:none}
 addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();e.stopImmediatePropagation()}},true);
 </script>
 <script>
+/* ---------- audio ---------- */
+(function(){
+  var a=document.getElementById('bgm');
+  a.volume=0.3;                       // 0.0 - 1.0, mulai dari 0.3 supaya tidak mengagetkan
+  var ev=['pointerup','touchend','click','keydown'];
+
+  function start(){
+    a.play().then(function(){
+      ev.forEach(function(n){removeEventListener(n,start,true)});
+    }).catch(function(){});           // kalau masih diblokir, coba lagi di interaksi berikutnya
+  }
+  ev.forEach(function(n){addEventListener(n,start,true)});
+
+  // berhenti saat tab disembunyikan, lanjut saat balik
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){a.pause()}
+    else if(!a.paused||a.currentTime>0){a.play().catch(function(){})}
+  });
+})();
+/* ---------- audio ---------- */
+
+
 (()=>{
 const RE=/(<script type="application\/json" id="project">)[\s\S]*?(<\/script>)/;
 const TPL=('<!doctype html>\n'+document.documentElement.outerHTML).replace(RE,(m,a,b)=>a+b);
