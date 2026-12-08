@@ -212,7 +212,13 @@ button { color: inherit; font: inherit; }
   .footer-bottom { grid-template-columns:1fr 1fr; gap:30px 15px; font-size:8px; }
   .back-top { justify-self:start; }
   .cursor { display:none; }
-  .cta { bottom: 5px; right: 5px; font-size: 15px;}
+  .floating-cta {
+    width: 175px;
+    height: 43px;
+    right: 10px;
+    bottom: 10px;
+    font-size: 10px;
+  }
 }
 
 /* @media (prefers-reduced-motion:reduce) {

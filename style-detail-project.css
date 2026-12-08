@@ -229,7 +229,7 @@ a {
 
 .view-link {
   position: absolute;
-  z-index: 999;
+  z-index: 3;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
 }
